@@ -151,9 +151,9 @@ class Curl extends Client
     /**
      * Prepare curl proxy context.
      *
-     * @param resource $ch
+     * @param \CurlHandle $ch
      *
-     * @return resource $ch
+     * @return \CurlHandle
      */
     private function prepareProxyContext($ch)
     {
@@ -161,7 +161,7 @@ class Curl extends Client
             Logger::setMessage(get_called_class().' Proxy: '.$this->proxy_hostname.':'.$this->proxy_port);
 
             curl_setopt($ch, CURLOPT_PROXYPORT, $this->proxy_port);
-            curl_setopt($ch, CURLOPT_PROXYTYPE, 'HTTP');
+            curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);
             curl_setopt($ch, CURLOPT_PROXY, $this->proxy_hostname);
 
             if ($this->proxy_username) {
@@ -178,11 +178,11 @@ class Curl extends Client
     /**
      * Prepare curl auth context.
      *
-     * @param resource $ch
+     * @param \CurlHandle $ch
      *
-     * @return resource $ch
+     * @return \CurlHandle
      */
-    private function prepareAuthContext($ch)
+    private function prepareAuthContext(\CurlHandle $ch): \CurlHandle
     {
         if ($this->username && $this->password) {
             curl_setopt($ch, CURLOPT_USERPWD, $this->username.':'.$this->password);
@@ -194,11 +194,11 @@ class Curl extends Client
     /**
      * Set write/header functions.
      *
-     * @param resource $ch
+     * @param \CurlHandle $ch
      *
-     * @return resource $ch
+     * @return \CurlHandle
      */
-    private function prepareDownloadMode($ch)
+    private function prepareDownloadMode(\CurlHandle $ch): \CurlHandle
     {
         $this->body = '';
         $this->response_headers = array();
@@ -219,11 +219,12 @@ class Curl extends Client
     /**
      * Set additional CURL options.
      *
-     * @param resource $ch
+     * @param \CurlHandle $ch
      *
-     * @return resource $ch
+     * @return \CurlHandle $ch
      */
-    private function prepareAdditionalCurlOptions($ch){
+    private function prepareAdditionalCurlOptions(\CurlHandle $ch): \CurlHandle
+    {
         foreach( $this->additional_curl_options as $c_op => $c_val ){
             curl_setopt($ch, $c_op, $c_val);
         }
@@ -233,9 +234,9 @@ class Curl extends Client
     /**
      * Prepare curl context.
      *
-     * @return resource
+     * @return \CurlHandle
      */
-    private function prepareContext()
+    private function prepareContext(): \CurlHandle
     {
         $ch = curl_init();
 
