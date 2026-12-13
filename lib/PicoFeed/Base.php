@@ -17,22 +17,23 @@ abstract class Base
      * Config class instance
      *
      * @access protected
-     * @var \PicoFeed\Config\Config
+     * @var Config
      */
-    protected $config;
+    protected Config $config;
 
     /**
      * Constructor.
      *
-     * @param \PicoFeed\Config\Config   $config   Config class instance
+     * @param Config|null $config Config class instance
      */
-    public function __construct(Config $config = null)
+    public function __construct(?Config $config = null)
     {
         $this->config = $config ?: new Config();
         Logger::setTimezone($this->config->getTimezone());
     }
 
-    public function setConfig(Config $config) {
+    public function setConfig(Config $config): void
+    {
         $this->config = $config;
     }
 }
