@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method PicoFeed\\Base\:\:setConfig\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: lib/PicoFeed/Base.php
-
-		-
 			message: '#^Method PicoFeed\\Client\\Client\:\:handleErrorResponse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -959,12 +953,6 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: lib/PicoFeed/Processor/ContentGeneratorProcessor.php
-
-		-
-			message: '#^Method PicoFeed\\Processor\\ItemPostProcessor\:\:setConfig\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: lib/PicoFeed/Processor/ItemPostProcessor.php
 
 		-
 			message: '#^Left side of && is always true\.$#'

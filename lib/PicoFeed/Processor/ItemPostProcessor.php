@@ -95,12 +95,10 @@ class ItemPostProcessor extends Base
         return isset($this->processors[$class]) ? $this->processors[$class] : null;
     }
 
-    public function setConfig(Config $config)
+    public function setConfig(Config $config): void
     {
         foreach ($this->processors as $processor) {
             $processor->setConfig($config);
         }
-
-        return false;
     }
 }

@@ -93,7 +93,7 @@ class RuleLoader extends Base
     {
         $folders = array();
 
-        if ($this->config !== null && $this->config->getGrabberRulesFolder() !== null) {
+        if ($this->config->getGrabberRulesFolder() !== null) {
             $folders[] = $this->config->getGrabberRulesFolder();
         }
 
