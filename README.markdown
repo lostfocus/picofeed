@@ -4,7 +4,7 @@ PicoFeed
 PicoFeed was originally developed for [Miniflux](http://miniflux.net), a minimalist and open source news reader.
 
 ![Packagist Version](https://img.shields.io/packagist/v/lostfocus/picofeed)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/lostfocus/picofeed/test.yaml?branch=php8-dev)
+![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/lostfocus/picofeed/test.yaml?branch=php8)
 ![Packagist PHP Version Support](https://img.shields.io/packagist/php-v/lostfocus/picofeed)
 
 This fork of PicoFeed was created to prepare upstream PRs. 
@@ -33,7 +33,7 @@ Features
 Requirements
 ------------
 
-- PHP >= 8.0
+- PHP >= 8.3
 - libxml >= 2.7
 - XML PHP extensions: DOM and SimpleXML
 - cURL or Stream Context (`allow_url_fopen=On`)

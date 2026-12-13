@@ -6,6 +6,7 @@ on:
   pull_request:
     branches:
       - "main"
+      - "php8"
       - "php8-dev"
 
 permissions:
