@@ -19,7 +19,7 @@
         "ext-xml": "*",
         "ext-libxml": "*",
         "ext-SimpleXML": "*",
-        "laminas/laminas-xml": "^1.2"
+        "laminas/laminas-xml": "^1.8"
     },
     "require-dev" : {
         "roave/security-advisories": "dev-latest",
