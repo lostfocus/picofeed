@@ -6,6 +6,7 @@ on:
   pull_request:
     branches:
       - "main"
+      - "php8-dev"
 
 permissions:
   contents: "read"
@@ -27,6 +28,7 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
+          - "8.6"
     runs-on: "ubuntu-latest"
     steps:
       - name: "Set up PHP"
@@ -54,6 +56,7 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
+          - "8.6"
     runs-on: "ubuntu-latest"
     env:
       APP_ENV: test
