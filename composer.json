@@ -23,8 +23,8 @@
     },
     "require-dev" : {
         "roave/security-advisories": "dev-latest",
-        "phpdocumentor/reflection-docblock": "*",
-        "symfony/yaml": "*",
+        "phpdocumentor/reflection-docblock": "^6.0",
+        "symfony/yaml": "^7.4",
         "phpunit/phpunit" : "*",
         "phpstan/phpstan": "*"
     },
