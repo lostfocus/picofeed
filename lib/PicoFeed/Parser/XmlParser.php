@@ -236,7 +236,7 @@ class XmlParser
 
         if (is_array($value) && count($value) > 0) {
             $result = (string) $value[0];
-        } elseif (is_a($value, 'SimpleXMLElement')) {
+        } elseif ($value instanceof \SimpleXMLElement) {
             $result = (string) $value;
         }
 
