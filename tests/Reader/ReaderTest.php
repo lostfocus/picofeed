@@ -19,6 +19,7 @@ class ReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDownloadHTTP()
     {
         $reader = new Reader();
