@@ -287,21 +287,19 @@ class Curl extends Client
 
         if ($curl_errno) {
             Logger::setMessage(get_called_class().' cURL error: '.curl_error($ch));
-            curl_close($ch);
 
             $this->handleError($curl_errno);
         }
 
         // Update the url if there where redirects
         $this->url = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-
-        curl_close($ch);
     }
 
     /**
      * Do the HTTP request.
      *
      * @return array HTTP response ['body' => ..., 'status' => ..., 'headers' => ...]
+     * @throws MaxRedirectException
      */
     public function doRequest()
     {
