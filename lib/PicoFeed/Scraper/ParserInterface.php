@@ -9,12 +9,12 @@ interface ParserInterface
      *
      * @return string
      */
-    public function execute();
+    public function execute(): string;
 
     /**
      * Find link for next page of the article.
      *
-     * @return string
+     * @return string|null
      */
-    public function findNextLink();
+    public function findNextLink(): ?string;
 }

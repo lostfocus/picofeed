@@ -126,11 +126,6 @@ parameters:
 			path: lib/PicoFeed/Client/Curl.php
 
 		-
-			message: "#^Parameter \\#1 \\$ch of method PicoFeed\\\\Client\\\\Curl\\:\\:prepareDownloadMode\\(\\) expects resource, CurlHandle given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Client/Curl.php
-
-		-
 			message: "#^Parameter \\#1 \\$handle of function curl_close expects CurlHandle, resource given\\.$#"
 			count: 2
 			path: lib/PicoFeed/Client/Curl.php
@@ -221,16 +216,6 @@ parameters:
 			path: lib/PicoFeed/Client/Stream.php
 
 		-
-			message: "#^Parameter \\#1 \\$body of method PicoFeed\\\\Client\\\\Stream\\:\\:decodeBody\\(\\) expects string, string\\|false given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Client/Stream.php
-
-		-
-			message: "#^Parameter \\#1 \\$string of function strlen expects string, string\\|false given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Client/Stream.php
-
-		-
 			message: "#^Parameter \\#2 \\$offset of function substr expects int, float\\|int given\\.$#"
 			count: 1
 			path: lib/PicoFeed/Client/Stream.php
@@ -248,16 +233,6 @@ parameters:
 		-
 			message: "#^Method PicoFeed\\\\Client\\\\Url\\:\\:filterPath\\(\\) has parameter \\$path with no type specified\\.$#"
 			count: 1
-			path: lib/PicoFeed/Client/Url.php
-
-		-
-			message: "#^Offset 'path' does not exist on array\\{scheme\\?\\: string, host\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\.$#"
-			count: 1
-			path: lib/PicoFeed/Client/Url.php
-
-		-
-			message: "#^Offset 'path' does not exist on array\\{\\}\\|array\\{scheme\\?\\: string, host\\?\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\.$#"
-			count: 3
 			path: lib/PicoFeed/Client/Url.php
 
 		-
@@ -466,21 +441,6 @@ parameters:
 			path: lib/PicoFeed/Filter/Html.php
 
 		-
-			message: "#^Parameter \\#2 \\$handler of function xml_set_character_data_handler expects callable\\(\\)\\: mixed, 'dataTag' given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Filter/Html.php
-
-		-
-			message: "#^Parameter \\#2 \\$start_handler of function xml_set_element_handler expects callable\\(\\)\\: mixed, 'startTag' given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Filter/Html.php
-
-		-
-			message: "#^Parameter \\#3 \\$end_handler of function xml_set_element_handler expects callable\\(\\)\\: mixed, 'endTag' given\\.$#"
-			count: 1
-			path: lib/PicoFeed/Filter/Html.php
-
-		-
 			message: "#^Property PicoFeed\\\\Filter\\\\Html\\:\\:\\$attribute \\(PicoFeed\\\\Filter\\\\Attribute\\) does not accept default value of type string\\.$#"
 			count: 1
 			path: lib/PicoFeed/Filter/Html.php
@@ -494,11 +454,6 @@ parameters:
 			message: "#^Property PicoFeed\\\\Filter\\\\Html\\:\\:\\$tag \\(PicoFeed\\\\Filter\\\\Tag\\) does not accept default value of type string\\.$#"
 			count: 1
 			path: lib/PicoFeed/Filter/Html.php
-
-		-
-			message: "#^Argument of an invalid type DOMNodeList\\<DOMNode\\>\\|false supplied for foreach, only iterables are supported\\.$#"
-			count: 1
-			path: lib/PicoFeed/Filter/Tag.php
 
 		-
 			message: "#^Cannot call method saveXML\\(\\) on DOMDocument\\|true\\.$#"
@@ -786,17 +741,7 @@ parameters:
 			path: lib/PicoFeed/Parser/Item.php
 
 		-
-			message: "#^Method PicoFeed\\\\Parser\\\\Item\\:\\:setCategoriesFromXml\\(\\) has parameter \\$categories with no type specified\\.$#"
-			count: 1
-			path: lib/PicoFeed/Parser/Item.php
-
-		-
 			message: "#^Method PicoFeed\\\\Parser\\\\Item\\:\\:setNamespaces\\(\\) has parameter \\$namespaces with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: lib/PicoFeed/Parser/Item.php
-
-		-
-			message: "#^PHPDoc tag @param has invalid value \\(\\|SimpleXMLElement\\[\\] \\$categories\\)\\: Unexpected token \"\\|\", expected type at offset 62$#"
 			count: 1
 			path: lib/PicoFeed/Parser/Item.php
 
@@ -1276,21 +1221,6 @@ parameters:
 			path: lib/PicoFeed/Processor/ScraperProcessor.php
 
 		-
-			message: "#^Call to an undefined method DOMNode\\:\\:getAttribute\\(\\)\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Favicon.php
-
-		-
-			message: "#^Cannot access property \\$length on DOMNodeList\\<DOMNode\\>\\|false\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Favicon.php
-
-		-
-			message: "#^Cannot call method item\\(\\) on DOMNodeList\\<DOMNode\\>\\|false\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Favicon.php
-
-		-
 			message: "#^Method PicoFeed\\\\Reader\\\\Favicon\\:\\:extract\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: lib/PicoFeed/Reader/Favicon.php
@@ -1301,27 +1231,12 @@ parameters:
 			path: lib/PicoFeed/Reader/Favicon.php
 
 		-
-			message: "#^Argument of an invalid type DOMNodeList\\<DOMNode\\>\\|false supplied for foreach, only iterables are supported\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Reader.php
-
-		-
-			message: "#^Call to an undefined method DOMNode\\:\\:getAttribute\\(\\)\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Reader.php
-
-		-
 			message: "#^Call to an undefined method object\\:\\:setConfig\\(\\)\\.$#"
 			count: 1
 			path: lib/PicoFeed/Reader/Reader.php
 
 		-
 			message: "#^Call to an undefined method object\\:\\:setHashAlgo\\(\\)\\.$#"
-			count: 1
-			path: lib/PicoFeed/Reader/Reader.php
-
-		-
-			message: "#^Cannot access property \\$length on DOMNodeList\\<DOMNode\\>\\|false\\.$#"
 			count: 1
 			path: lib/PicoFeed/Reader/Reader.php
 
@@ -1347,11 +1262,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method saveXML\\(\\) on DOMDocument\\|true\\.$#"
-			count: 1
-			path: lib/PicoFeed/Scraper/CandidateParser.php
-
-		-
-			message: "#^Method PicoFeed\\\\Scraper\\\\CandidateParser\\:\\:findNextLink\\(\\) should return string but returns null\\.$#"
 			count: 1
 			path: lib/PicoFeed/Scraper/CandidateParser.php
 
@@ -1437,11 +1347,6 @@ parameters:
 
 		-
 			message: "#^Method PicoFeed\\\\Scraper\\\\RuleParser\\:\\:findContent\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: lib/PicoFeed/Scraper/RuleParser.php
-
-		-
-			message: "#^Method PicoFeed\\\\Scraper\\\\RuleParser\\:\\:findNextLink\\(\\) should return string but returns null\\.$#"
 			count: 1
 			path: lib/PicoFeed/Scraper/RuleParser.php
 

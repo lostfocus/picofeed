@@ -64,23 +64,23 @@ class Item
     /**
      * Item date.
      *
-     * @var \DateTime
+     * @var \DateTime|null
      */
-    public $date = null;
+    public ?\DateTime $date = null;
 
     /**
      * Item published date.
      *
-     * @var \DateTime
+     * @var \DateTime|null
      */
-    public $publishedDate = null;
+    public ?\DateTime $publishedDate = null;
 
     /**
      * Item updated date.
      *
-     * @var \DateTime
+     * @var \DateTime|null
      */
-    public $updatedDate = null;
+    public ?\DateTime $updatedDate = null;
 
     /**
      * Item content.
@@ -180,10 +180,10 @@ class Item
             $output .= 'Item::'.$property.' = '.$this->$property.PHP_EOL;
         }
 
-        $publishedDate = $this->publishedDate != null ? $this->publishedDate->format(DATE_RFC822) : null;
-        $updatedDate = $this->updatedDate != null ? $this->updatedDate->format(DATE_RFC822) : null;
+        $publishedDate = $this->publishedDate?->format(DATE_RFC822);
+        $updatedDate = $this->updatedDate?->format(DATE_RFC822);
 
-        $categoryString = $this->categories != null ? implode(',', $this->categories) : null;
+        $categoryString = $this->categories !== null ? implode(',', $this->categories) : null;
 
         $output .= 'Item::date = '.$this->date->format(DATE_RFC822).PHP_EOL;
         $output .= 'Item::publishedDate = '.$publishedDate.PHP_EOL;
@@ -497,7 +497,7 @@ class Item
     /**
      * Set item categories from xml.
      *
-     * @param |SimpleXMLElement[] $categories
+     * @param \SimpleXMLElement[]|false $categories
      * @return Item
      */
     public function setCategoriesFromXml($categories)

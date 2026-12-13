@@ -391,7 +391,10 @@ class Attribute
     {
         $regex = '%^(https://(?:www\.)?youtube.com/.*\?.*autoplay=)(1)(.*)%i';
         if ($tag === 'iframe' && $attribute === 'src' && preg_match($regex, $value)) {
-            $value = preg_replace($regex, '${1}0$3', $value);
+            $replace = preg_replace($regex, '${1}0$3', $value);
+            if (is_string($replace)) {
+                $value = $replace;
+            }
         }
 
         return true;

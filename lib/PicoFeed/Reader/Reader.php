@@ -107,14 +107,18 @@ class Reader extends Base
         foreach ($queries as $query) {
             $nodes = $xpath->query($query);
 
-            foreach ($nodes as $node) {
-                $link = $node->getAttribute('href');
+            if($nodes !== false) {
+                foreach ($nodes as $node) {
+                    if(method_exists($node, 'getAttribute')) {
+                        $link = $node->getAttribute('href');
 
-                if (!empty($link)) {
-                    $feedUrl = new Url($link);
-                    $siteUrl = new Url($url);
+                        if (!empty($link)) {
+                            $feedUrl = new Url($link);
+                            $siteUrl = new Url($url);
 
-                    $links[] = $feedUrl->getAbsoluteUrl($feedUrl->isRelativeUrl() ? $siteUrl->getBaseUrl() : '');
+                            $links[] = $feedUrl->getAbsoluteUrl($feedUrl->isRelativeUrl() ? $siteUrl->getBaseUrl() : '');
+                        }
+                    }
                 }
             }
         }
@@ -164,7 +168,7 @@ class Reader extends Base
         foreach ($this->formats as $parser_name => $query) {
             $nodes = $xpath->query($query);
 
-            if ($nodes->length === 1) {
+            if ($nodes !== false && $nodes->length === 1) {
                 return $parser_name;
             }
         }

@@ -183,7 +183,7 @@ abstract class Client
      *
      * @static
      *
-     * @return \PicoFeed\Client\Client
+     * @return Client
      */
     public static function getInstance()
     {
@@ -646,22 +646,20 @@ abstract class Client
     /**
      * Set config object.
      *
-     * @param \PicoFeed\Config\Config $config Config instance
+     * @param Config $config Config instance
      * @return $this
      */
-    public function setConfig(Config $config)
+    public function setConfig(Config $config): static
     {
-        if ($config !== null) {
-            $this->setTimeout($config->getClientTimeout());
-            $this->setUserAgent($config->getClientUserAgent());
-            $this->setMaxRedirections($config->getMaxRedirections());
-            $this->setMaxBodySize($config->getMaxBodySize());
-            $this->setProxyHostname($config->getProxyHostname());
-            $this->setProxyPort($config->getProxyPort());
-            $this->setProxyUsername($config->getProxyUsername());
-            $this->setProxyPassword($config->getProxyPassword());
-            $this->setAdditionalCurlOptions($config->getAdditionalCurlOptions() ?: array());
-        }
+        $this->setTimeout($config->getClientTimeout());
+        $this->setUserAgent($config->getClientUserAgent());
+        $this->setMaxRedirections($config->getMaxRedirections());
+        $this->setMaxBodySize($config->getMaxBodySize());
+        $this->setProxyHostname($config->getProxyHostname());
+        $this->setProxyPort($config->getProxyPort());
+        $this->setProxyUsername($config->getProxyUsername());
+        $this->setProxyPassword($config->getProxyPassword());
+        $this->setAdditionalCurlOptions($config->getAdditionalCurlOptions() ?: array());
 
         return $this;
     }

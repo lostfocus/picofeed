@@ -176,9 +176,14 @@ class Favicon extends Base
 
         $xpath = new DOMXpath($dom);
         $elements = $xpath->query('//link[@rel="icon" or @rel="shortcut icon" or @rel="Shortcut Icon" or @rel="icon shortcut"]');
+        if($elements === false) {
+            return $icons;
+        }
 
-        for ($i = 0; $i < $elements->length; ++$i) {
-            $icons[] = $elements->item($i)->getAttribute('href');
+        foreach ($elements as $element) {
+            if(method_exists($element, 'getAttribute')) {
+                $icons[] = $element->getAttribute('href');
+            }
         }
 
         return $icons;

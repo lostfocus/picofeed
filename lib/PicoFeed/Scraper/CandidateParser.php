@@ -104,7 +104,7 @@ class CandidateParser implements ParserInterface
      *
      * @return string
      */
-    public function execute()
+    public function execute(): string
     {
         $content = $this->findContentWithCandidates();
 
@@ -213,7 +213,9 @@ class CandidateParser implements ParserInterface
                 Logger::setMessage(get_called_class().': Strip tag: "'.$tag.'"');
 
                 foreach ($nodes as $node) {
-                    $node->parentNode->removeChild($node);
+                    if($node instanceof \DomNode) {
+                        $node->parentNode->removeChild($node);
+                    }
                 }
             }
         }
@@ -234,7 +236,7 @@ class CandidateParser implements ParserInterface
                 Logger::setMessage(get_called_class().': Strip attribute: "'.$attribute.'"');
 
                 foreach ($nodes as $node) {
-                    if ($this->shouldRemove($dom, $node)) {
+                    if ($node instanceof \DOMNode && $this->shouldRemove($dom, $node)) {
                         $node->parentNode->removeChild($node);
                     }
                 }
@@ -245,9 +247,9 @@ class CandidateParser implements ParserInterface
     /**
      * Find link for next page of the article.
      *
-     * @return string
+     * @return string|null
      */
-    public function findNextLink()
+    public function findNextLink(): ?string
     {
         return null;
     }

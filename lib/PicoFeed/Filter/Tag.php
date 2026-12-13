@@ -164,8 +164,12 @@ class Tag extends Base
 
         $nodes = $xpath->query(implode(' | ', $this->tag_blacklist));
 
-        foreach ($nodes as $node) {
-            $node->parentNode->removeChild($node);
+        if($nodes !== false) {
+            foreach ($nodes as $node) {
+                if($node instanceof \DOMNode) {
+                    $node->parentNode->removeChild($node);
+                }
+            }
         }
 
         return $dom->saveXML();

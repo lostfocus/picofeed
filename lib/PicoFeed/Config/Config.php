@@ -44,7 +44,7 @@ namespace PicoFeed\Config;
  * @method  integer    getProxyPort()
  * @method  string     getProxyUsername()
  * @method  string     getProxyPassword()
- * @method  string     getGrabberRulesFolder()
+ * @method  string|null     getGrabberRulesFolder()
  * @method  integer    getGrabberTimeout()
  * @method  string     getGrabberUserAgent()
  * @method  string     getParserHashAlgo()

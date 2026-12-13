@@ -34,7 +34,7 @@ class RuleParser implements ParserInterface
      *
      * @return string
      */
-    public function execute()
+    public function execute(): string
     {
         $this->stripTags();
 
@@ -83,16 +83,18 @@ class RuleParser implements ParserInterface
     /**
      * Fetch next link based on Xpath rules.
      *
-     * @return string
+     * @return string|null
      */
-    public function findNextLink()
+    public function findNextLink(): ?string
     {
         if (isset($this->rules['next_page']) && is_array($this->rules['next_page'])) {
             foreach ($this->rules['next_page'] as $pattern) {
                 $nodes = $this->xpath->query($pattern);
                 if ($nodes !== false && $nodes->length > 0) {
                     foreach ($nodes as $node) {
-                        return $node->getAttribute('href');
+                        if($node->hasAttribute('href')) {
+                            return $node->getAttribute('href');
+                        }
                     }
                 }
             }

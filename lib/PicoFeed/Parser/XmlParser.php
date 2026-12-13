@@ -91,11 +91,7 @@ class XmlParser
 
         libxml_use_internal_errors(true);
 
-        if (version_compare(PHP_VERSION, '5.4.0', '>=')) {
-            $dom->loadHTML($input, LIBXML_NONET);
-        } else {
-            $dom->loadHTML($input);
-        }
+        $dom->loadHTML($input, LIBXML_NONET);
 
         self::$errors = [];
         foreach (libxml_get_errors() as $error) {
