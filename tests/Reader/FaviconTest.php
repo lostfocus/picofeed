@@ -3,6 +3,8 @@
 namespace PicoFeed\Reader;
 
 
+use PHPUnit\Framework\Attributes\Group;
+
 class FaviconTest extends \PHPUnit\Framework\TestCase
 {
     public function testExtract()
@@ -71,6 +73,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testExists()
     {
         $favicon = new Favicon();
@@ -83,6 +86,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testFind_inMeta()
     {
         $favicon = new Favicon();
@@ -99,6 +103,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testFind_directLinkFirst()
     {
         $favicon = new Favicon();
@@ -114,6 +119,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testFind_fallsBackToExtract()
     {
         $favicon = new Favicon();
@@ -128,6 +134,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDataUri()
     {
         $favicon = new Favicon();
@@ -145,6 +152,7 @@ class FaviconTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDataUri_withBadContentType()
     {
         $favicon = new Favicon();

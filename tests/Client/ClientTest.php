@@ -3,12 +3,14 @@
 namespace PicoFeed\Client;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\Group;
 
 class ClientTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDownload()
     {
         $client = Client::getInstance();
@@ -25,6 +27,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
      * @runInSeparateProcess
      * @group online
      */
+    #[Group('online')]
     public function testPassthrough()
     {
 
@@ -43,6 +46,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testCacheBothHaveToMatch()
     {
         $client = Client::getInstance();
@@ -61,6 +65,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testMultipleDownload()
     {
         $client = Client::getInstance();
@@ -76,6 +81,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testCacheEtag()
     {
         $client = Client::getInstance();
@@ -96,6 +102,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testCacheLastModified()
     {
         $client = Client::getInstance();
@@ -114,6 +121,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testCacheBoth()
     {
         $client = Client::getInstance();
@@ -134,6 +142,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testCharset()
     {
         $client = Client::getInstance();
@@ -150,6 +159,7 @@ class ClientTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testContentType()
     {
         $client = Client::getInstance();

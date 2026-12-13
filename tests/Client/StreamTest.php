@@ -3,11 +3,14 @@
 namespace PicoFeed\Client;
 
 
+use PHPUnit\Framework\Attributes\Group;
+
 class StreamTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @group online
      */
+    #[Group('online')]
     public function testChunkedResponse()
     {
         $client = new Stream();
@@ -20,6 +23,7 @@ class StreamTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDownload()
     {
         $client = new Stream();
@@ -36,6 +40,7 @@ class StreamTest extends \PHPUnit\Framework\TestCase
      * @runInSeparateProcess
      * @group online
      */
+    #[Group('online')]
     public function testPassthrough()
     {
         $client = new Stream();
@@ -59,6 +64,7 @@ class StreamTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDecodeGzip()
     {
         if (function_exists('gzdecode')) {

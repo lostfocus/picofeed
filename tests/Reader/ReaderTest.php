@@ -3,6 +3,8 @@
 namespace PicoFeed\Reader;
 
 
+use PHPUnit\Framework\Attributes\Group;
+
 class ReaderTest extends \PHPUnit\Framework\TestCase
 {
     public function testPrependScheme()
@@ -27,6 +29,7 @@ class ReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDownloadHTTPS()
     {
         $reader = new Reader();
@@ -37,6 +40,7 @@ class ReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDownloadCache()
     {
         $reader = new Reader();
@@ -218,6 +222,7 @@ class ReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testDiscover()
     {
         $reader = new Reader();

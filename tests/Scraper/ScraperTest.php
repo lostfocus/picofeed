@@ -2,6 +2,7 @@
 
 namespace PicoFeed\Scraper;
 
+use PHPUnit\Framework\Attributes\Group;
 use PicoFeed\Reader\Reader;
 use PicoFeed\Config\Config;
 
@@ -10,6 +11,7 @@ class ScraperTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testUrlScraper()
     {
         $grabber = new Scraper(new Config());
@@ -31,6 +33,7 @@ class ScraperTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testRuleParser()
     {
         $grabber = new Scraper(new Config());
@@ -44,6 +47,7 @@ class ScraperTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testRssGrabContent()
     {
         $reader = new Reader();
@@ -59,6 +63,7 @@ class ScraperTest extends \PHPUnit\Framework\TestCase
     /**
      * @group online
      */
+    #[Group('online')]
     public function testContentGrabberCallback()
     {
         $reader = new Reader();

@@ -123,20 +123,20 @@ XML;
 
     public function testScanSimpleXML()
     {
-        return <<<XML
+        $xml = <<<XML
 <?xml version="1.0"?>
 <results>
     <result>test</result>
 </results>
 XML;
         $result = XmlParser::getSimpleXml($xml);
-        $this->assertTrue($result instanceof SimpleXMLElement);
-        $this->assertEquals($result->result, 'test');
+        $this->assertInstanceOf(\SimpleXMLElement::class, $result);
+        $this->assertEquals('test', $result->result);
     }
 
     public function testScanDomDocument()
     {
-        return <<<XML
+        $xml = <<<XML
 <?xml version="1.0"?>
 <results>
     <result>test</result>
