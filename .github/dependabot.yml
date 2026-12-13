@@ -14,8 +14,7 @@ updates:
     schedule:
       interval: "weekly"
   -   package-ecosystem: "composer" # See documentation for possible values
-      directory: "/app/" # Location of package manifests
-      versioning-strategy: lockfile-only
+      directory: "/" # Location of package manifests
       commit-message:
         prefix: "fix"
         prefix-development: "build"
